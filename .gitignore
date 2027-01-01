@@ -1,0 +1,10 @@
+node_modules/
+dist/
+freebuff-sites-build/
+*.log
+.DS_Store
+.env
+.env.*
+shots/*
+!shots/editor-mockup-*.png
+!shots/editor-mockups/

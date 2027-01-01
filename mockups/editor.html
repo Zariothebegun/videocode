@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>videocode — editor mockups</title>
+<style>
+@font-face{font-family:'Inter';src:url('./fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'Inter Tight';src:url('./fonts/inter-tight-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--surface:#151515;--surface-2:#1f1f1f;--line:#242424;--line-2:#2e2e2e;
+  --lime:#ccf23e;--ink:#0b0d04;--text:#f5f5f3;--muted:#8d8d89;--muted-2:#6f6f6c;
+}
+html,body{background:#050505}
+body{font-family:'Inter',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;display:flex;gap:44px;padding:28px;align-items:flex-start;width:max-content}
+svg{display:block}
+
+.shot{width:421px;flex:none}
+.shot-label{display:flex;align-items:center;gap:8px;margin:0 6px 12px;font:700 12px 'Inter Tight';letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.shot-label b{color:var(--lime);font-weight:800}
+.shot-label span{font:500 12px 'Inter';letter-spacing:0;text-transform:none;color:var(--muted-2)}
+
+.phone{position:relative;width:393px;height:852px;border-radius:42px;background:var(--bg);overflow:hidden;border:1px solid #202020;box-shadow:0 0 0 9px #0e0e0e,0 0 0 10px #1d1d1d}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column}
+
+/* status bar */
+.status{height:50px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font:700 14.5px 'Inter Tight';letter-spacing:-.01em}
+.status-icons{display:flex;align-items:center;gap:6px}
+
+/* header */
+.head{flex:none;display:flex;align-items:center;gap:10px;padding:6px 14px 10px}
+.icon-circle{width:38px;height:38px;flex:none;border-radius:50%;background:#161616;border:1px solid #272727;display:grid;place-items:center;color:var(--text)}
+.head-title{flex:1;min-width:0;text-align:center}
+.head-title h1{font:700 17.5px 'Inter Tight';letter-spacing:-.015em;line-height:1.12}
+.head-title p{font:500 11.5px 'Inter';color:var(--muted);margin-top:2px}
+.export{flex:none;height:34px;padding:0 15px;border-radius:999px;background:var(--lime);color:var(--ink);font:800 13px 'Inter Tight';letter-spacing:-.005em;display:grid;place-items:center}
+.spacer{width:38px;flex:none}
+
+/* body */
+.body{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 16px}
+
+/* preview */
+.preview{position:relative;width:200px;height:356px;flex:none;margin:4px auto 0;border-radius:17px;overflow:hidden;background:#111;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.preview img{width:100%;height:100%;object-fit:cover;display:block}
+.pv-chip{position:absolute;top:9px;left:9px;padding:4px 8px;border-radius:999px;background:rgba(8,8,8,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);font:600 10px 'Inter Tight';letter-spacing:.01em;color:#f5f5f3}
+.pv-time{position:absolute;top:9px;right:9px;padding:4px 8px;border-radius:999px;background:rgba(8,8,8,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);font:700 10px 'Inter Tight';color:#f5f5f3}
+.pv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(8,8,8,.42);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;color:#fff}
+.pv-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 13px 12px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72));font:800 12.5px 'Inter Tight';line-height:1.25;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+
+/* sentence segments */
+.segs{display:flex;gap:4px;margin:15px 6px 0}
+.segs i{position:relative;height:4px;border-radius:3px;background:#262626;overflow:hidden}
+.segs i b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--lime)}
+.clockrow{display:flex;justify-content:space-between;margin:6px 6px 0;font:600 10.5px 'Inter Tight';letter-spacing:.03em;color:var(--muted-2)}
+
+/* section */
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:15px 2px 8px}
+.sec h2{font:700 15.5px 'Inter Tight';letter-spacing:-.01em}
+.sec span{font:500 11.5px 'Inter';color:var(--muted)}
+.lines{display:flex;flex-direction:column;gap:7px}
+.line{background:var(--surface);border:1px solid #232323;border-radius:14px;padding:9px 12px 10px;display:flex;flex-direction:column;gap:3px}
+.line .t{font:600 10.5px 'Inter Tight';letter-spacing:.04em;color:var(--muted-2)}
+.line p{font:500 14px 'Inter';line-height:1.32;color:#e6e6e3}
+.line.is-sel{border-color:var(--lime);background:linear-gradient(180deg,rgba(204,242,62,.11),rgba(204,242,62,.035));box-shadow:0 0 0 1px rgba(204,242,62,.22)}
+.line.is-sel .t{color:var(--lime)}
+.line.is-sel p{color:#fff;font-weight:600}
+
+/* bottom actions */
+.bottom{flex:none;margin-top:auto;display:flex;gap:8px;padding:12px 0 12px}
+.btn{height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:7px;font:700 14.5px 'Inter Tight';letter-spacing:-.005em}
+.btn-dark{flex:none;background:#1a1a1a;border:1px solid #2b2b2b;color:var(--text);padding:0 15px}
+.btn-lime{flex:1;background:var(--lime);color:var(--ink);box-shadow:0 8px 22px rgba(204,242,62,.16)}
+.homebar{height:24px;flex:none;display:grid;place-items:center}
+.homebar i{width:118px;height:4px;border-radius:2px;background:#3a3a3a}
+.screen--sheet .homebar{position:absolute;left:0;right:0;bottom:0;height:24px}
+
+/* ---------- sheet (screen 2) ---------- */
+.dim{position:absolute;inset:0;background:rgba(4,4,4,.6)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#141414;border-top:1px solid #2c2c2c;border-radius:28px 28px 0 0;padding:10px 16px 32px;box-shadow:0 -24px 70px rgba(0,0,0,.65)}
+.grab{width:38px;height:4px;border-radius:2px;background:#3d3d3d;margin:0 auto 12px}
+.sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.sheet-head h2{font:700 20px 'Inter Tight';letter-spacing:-.02em;line-height:1.1}
+.sheet-head p{font:500 12px 'Inter';color:var(--muted);margin-top:3px}
+.sheet-close{width:34px;height:34px;flex:none;border-radius:50%;background:#1f1f1f;border:1px solid #2c2c2c;display:grid;place-items:center;color:#c9c9c5}
+.sheet-head > div{flex:1}
+.label{font:700 10.5px 'Inter Tight';letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2);margin:0 2px 7px}
+.field{background:#1e1e1e;border:1px solid #3b3b3b;border-radius:14px;padding:12px 13px;font:600 15px 'Inter';line-height:1.4;color:#fff;box-shadow:0 0 0 3px rgba(204,242,62,.10)}
+.caret{display:inline-block;width:2px;height:17px;background:var(--lime);border-radius:1px;vertical-align:-3px;margin-left:3px}
+.chips{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.chip{height:33px;padding:0 13px;border-radius:999px;background:#1d1d1d;border:1px solid #303030;display:flex;align-items:center;font:600 12.5px 'Inter Tight';letter-spacing:-.005em;color:#e2e2df}
+.opts{margin-top:14px;background:#1a1a1a;border:1px solid #2b2b2b;border-radius:16px;padding:0 13px}
+.opt{display:flex;align-items:center;gap:11px;padding:11px 0}
+.opt + .opt{border-top:1px solid #272727}
+.opt-ico{width:34px;height:34px;flex:none;border-radius:10px;background:#272727;display:grid;place-items:center;color:var(--lime)}
+.opt-txt{flex:1;min-width:0}
+.opt-txt b{display:block;font:600 14px 'Inter Tight';letter-spacing:-.005em}
+.opt-txt span{display:block;font:500 11.5px 'Inter';color:var(--muted);margin-top:1px}
+.toggle{width:46px;height:27px;flex:none;border-radius:999px;background:var(--lime);position:relative}
+.toggle::after{content:"";position:absolute;right:3px;top:3px;width:21px;height:21px;border-radius:50%;background:var(--ink)}
+.make{margin-top:14px;height:52px;border-radius:16px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px 'Inter Tight';letter-spacing:-.01em;box-shadow:0 10px 26px rgba(204,242,62,.16)}
+.note{text-align:center;font:500 11.5px 'Inter';color:var(--muted);line-height:1.35;margin:9px 6px 0}
+
+/* ---------- compare + versions (screen 3) ---------- */
+.preview--cmp .cmp-old{position:absolute;left:0;top:0;bottom:0;width:50%;overflow:hidden}
+.preview--cmp .cmp-old img{position:absolute;left:0;top:0;width:200px;height:356px;object-fit:cover}
+.cmp-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--lime)}
+.cmp-knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:33px;height:33px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 12px rgba(0,0,0,.55)}
+.pv-new{position:absolute;top:9px;right:9px;padding:4px 9px;border-radius:999px;background:var(--lime);color:var(--ink);font:800 10px 'Inter Tight';letter-spacing:.01em}
+.hint{text-align:center;font:500 11.5px 'Inter';color:var(--muted);margin:10px 0 0}
+.vers{display:flex;flex-direction:column;gap:7px}
+.ver{display:flex;align-items:center;gap:11px;padding:7px 11px 7px 7px;background:var(--surface);border:1px solid #232323;border-radius:15px}
+.ver-thumb{width:40px;height:54px;flex:none;border-radius:9px;overflow:hidden}
+.ver-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ver-mid{flex:1;min-width:0}
+.ver-mid b{display:flex;align-items:center;gap:6px;font:600 14px 'Inter Tight';letter-spacing:-.005em;white-space:nowrap}
+.ver-mid span{display:block;font:500 11.5px 'Inter';color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font:800 9px 'Inter Tight';letter-spacing:.06em;text-transform:uppercase;background:rgba(204,242,62,.16);color:var(--lime);padding:2.5px 6px;border-radius:6px}
+.ver-radio{width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid #3d3d3d}
+.ver.is-sel{border-color:var(--lime);background:linear-gradient(90deg,rgba(204,242,62,.13),rgba(204,242,62,.03));box-shadow:0 0 0 1px rgba(204,242,62,.2)}
+.ver.is-sel .ver-radio{background:var(--lime);border-color:var(--lime);display:grid;place-items:center;color:var(--ink)}
+.row{display:flex;align-items:center;gap:8px;margin-top:auto;padding:10px 0 12px}
+.round{width:50px;height:50px;flex:none;border-radius:50%;background:#1a1a1a;border:1px solid #2b2b2b;display:grid;place-items:center;color:#cfcfcb}
+</style>
+</head>
+<body>
+
+<!-- ============ SCREEN 1 · EDITOR ============ -->
+<div class="shot" id="shot-1">
+  <div class="shot-label"><b>1</b> Editor <span>· the words are the timeline</span></div>
+  <div class="phone">
+    <div class="screen">
+      <div class="status">
+        <span>9:41</span>
+        <span class="status-icons">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#f5f5f3"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="#f5f5f3" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><circle cx="8" cy="9.8" r="1.1" fill="#f5f5f3" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="#f5f5f3" stroke-opacity=".5" stroke-width="1.1"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.9" fill="#f5f5f3"/><path d="M23.2 4.2v3.6c.9-.3 1.5-.9 1.5-1.8s-.6-1.5-1.5-1.8Z" fill="#f5f5f3" fill-opacity=".55"/></svg>
+        </span>
+      </div>
+
+      <div class="head">
+        <span class="icon-circle"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+        <div class="head-title"><h1>Why cats purr</h1><p>3 sentences · 0:15</p></div>
+        <span class="export">Export</span>
+      </div>
+
+      <div class="body">
+        <div class="preview">
+          <img src="./cat-day.jpg" alt="">
+          <span class="pv-chip">Sentence 2</span>
+          <span class="pv-time">0:06</span>
+          <span class="pv-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <p class="pv-cap">The hum helps their bones heal.</p>
+        </div>
+
+        <div class="segs">
+          <i style="width:27%"><b style="width:100%"></b></i>
+          <i style="width:33%"><b style="width:42%"></b></i>
+          <i style="flex:1"></i>
+        </div>
+        <div class="clockrow"><span>0:00</span><span>0:15</span></div>
+
+        <div class="sec"><h2>Sentences</h2><span>Tap one to change it</span></div>
+
+        <div class="lines">
+          <div class="line">
+            <span class="t">0:00–0:04</span>
+            <p>Cats purr when they feel safe.</p>
+          </div>
+          <div class="line is-sel">
+            <span class="t">0:04–0:09 · NOW</span>
+            <p>The hum helps their bones heal.</p>
+          </div>
+          <div class="line">
+            <span class="t">0:09–0:15</span>
+            <p>A happy cat sounds like an engine.</p>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <span class="btn btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</span>
+          <span class="btn btn-lime"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3z"/></svg>Change sentence 2</span>
+        </div>
+      </div>
+
+      <div class="homebar"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 2 · CHANGE ONE SENTENCE ============ -->
+<div class="shot" id="shot-2">
+  <div class="shot-label"><b>2</b> Change one sentence <span>· words, picture, voice</span></div>
+  <div class="phone">
+    <div class="screen screen--sheet">
+      <div class="status">
+        <span>9:41</span>
+        <span class="status-icons">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#f5f5f3"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="#f5f5f3" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><circle cx="8" cy="9.8" r="1.1" fill="#f5f5f3" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="#f5f5f3" stroke-opacity=".5" stroke-width="1.1"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.9" fill="#f5f5f3"/><path d="M23.2 4.2v3.6c.9-.3 1.5-.9 1.5-1.8s-.6-1.5-1.5-1.8Z" fill="#f5f5f3" fill-opacity=".55"/></svg>
+        </span>
+      </div>
+
+      <div class="head">
+        <span class="icon-circle"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+        <div class="head-title"><h1>Why cats purr</h1><p>3 sentences · 0:15</p></div>
+        <span class="export">Export</span>
+      </div>
+
+      <div class="body">
+        <div class="preview">
+          <img src="./cat-day.jpg" alt="">
+          <span class="pv-chip">Sentence 2</span>
+          <span class="pv-time">0:06</span>
+          <p class="pv-cap">The hum helps their bones heal.</p>
+        </div>
+      </div>
+
+      <div class="dim"></div>
+
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="sheet-head">
+          <div>
+            <h2>Change sentence 2</h2>
+            <p>0:04–0:09 · 5 seconds</p>
+          </div>
+          <span class="sheet-close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        </div>
+
+        <p class="label">The narrator will say</p>
+        <div class="field">The purr sends tiny shakes through their bones.<span class="caret"></span></div>
+
+        <div class="chips">
+          <span class="chip">Shorter</span>
+          <span class="chip">Simpler</span>
+          <span class="chip">Funnier</span>
+          <span class="chip">More detail</span>
+        </div>
+
+        <div class="opts">
+          <div class="opt">
+            <span class="opt-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg></span>
+            <div class="opt-txt"><b>New picture</b><span>Draw a new scene for this sentence</span></div>
+            <span class="toggle"></span>
+          </div>
+          <div class="opt">
+            <span class="opt-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></span>
+            <div class="opt-txt"><b>Keep the same narrator</b><span>Same voice as the rest of the video</span></div>
+            <span class="toggle"></span>
+          </div>
+        </div>
+
+        <div class="make"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3z"/></svg>Make the change</div>
+        <p class="note">Only sentence 2 changes. The other 2 stay the same.</p>
+      </div>
+
+      <div class="homebar"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 3 · VERSIONS ============ -->
+<div class="shot" id="shot-3">
+  <div class="shot-label"><b>3</b> Versions <span>· compare and keep the old one</span></div>
+  <div class="phone">
+    <div class="screen">
+      <div class="status">
+        <span>9:41</span>
+        <span class="status-icons">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#f5f5f3"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="#f5f5f3" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><circle cx="8" cy="9.8" r="1.1" fill="#f5f5f3" stroke="none"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="#f5f5f3" stroke-opacity=".5" stroke-width="1.1"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.9" fill="#f5f5f3"/><path d="M23.2 4.2v3.6c.9-.3 1.5-.9 1.5-1.8s-.6-1.5-1.5-1.8Z" fill="#f5f5f3" fill-opacity=".55"/></svg>
+        </span>
+      </div>
+
+      <div class="head">
+        <span class="icon-circle"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+        <div class="head-title"><h1>Versions</h1><p>Why cats purr · 0:15</p></div>
+        <span class="spacer"></span>
+      </div>
+
+      <div class="body">
+        <div class="preview preview--cmp">
+          <img src="./cat-night.jpg" alt="">
+          <div class="cmp-old"><img src="./cat-day.jpg" alt=""></div>
+          <span class="cmp-line"></span>
+          <span class="cmp-knob"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7.5L5 12l4.5 4.5M14.5 7.5L19 12l-4.5 4.5"/></svg></span>
+          <span class="pv-chip">Original</span>
+          <span class="pv-new">New</span>
+          <p class="pv-cap">The purr sends tiny shakes through their bones.</p>
+        </div>
+        <p class="hint">Drag the line to compare.</p>
+
+        <div class="sec"><h2>3 versions</h2><span>Nothing is lost</span></div>
+
+        <div class="vers">
+          <div class="ver">
+            <span class="ver-thumb"><img src="./cat-day.jpg" alt=""></span>
+            <div class="ver-mid"><b>Original</b><span>v1 · 0:15 · 2 min ago</span></div>
+            <span class="ver-radio"></span>
+          </div>
+          <div class="ver">
+            <span class="ver-thumb"><img src="./cat-night.jpg" alt=""></span>
+            <div class="ver-mid"><b>Night picture</b><span>v2 · sentence 2 redrawn · 1 min ago</span></div>
+            <span class="ver-radio"></span>
+          </div>
+          <div class="ver is-sel">
+            <span class="ver-thumb"><img src="./cat-night.jpg" alt=""></span>
+            <div class="ver-mid"><b>New words + new picture <em class="tag">Latest</em></b><span>v3 · sentence 2 · just now</span></div>
+            <span class="ver-radio"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          </div>
+        </div>
+
+        <div class="row">
+          <span class="round"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V5h5v2M6.5 7l.9 12.2a1.8 1.8 0 0 0 1.8 1.6h5.6a1.8 1.8 0 0 0 1.8-1.6L17.5 7M10 11v5.5M14 11v5.5"/></svg></span>
+          <span class="btn btn-lime"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.5M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>Export v3</span>
+        </div>
+      </div>
+
+      <div class="homebar"><i></i></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
